@@ -5,6 +5,7 @@ Lift older files with `python3 scripts/migrate.py file.yaml`.
 
 ## Skill (not a schema change)
 
+- `schema.json`: every field has a display `label` (e.g. "Change in", "ID", "Data for indicators") so that user interfaces such as the Impact Pathway Editor can take their field names from the schema. Fields, values and rules are unchanged.
 - Field and type descriptions revised (clearer wording, examples for ids, ELIXIR impact-area link, licence with URL); fields, values and rules are unchanged. Same text in `schema.md`, `schema.json`, the README table and the template.
 - FAIRagro training material example: 13 stray `indicator` fields (old combined indicator names from the template column "indicator") removed. `validate.py` now warns about unknown fields at every level, and `convert_template.py` reads a Chain column "indicator" as `indicators`.
 - Every question explains the field in plain words (from its schema description) with a short example; the field name appears in brackets at most. Every value of every list has a one-line description (`value_descriptions` in `schema.json`, "Value lists" in `schema.md`), shown with each option.
