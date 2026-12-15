@@ -332,7 +332,13 @@ LABEL_OVERRIDES = {
     'indicator_ref': 'Data for indicators',
     'catalog_ref': 'Catalogue reference',
     ('indicator (shared)', 'limitations'): 'Limitations of the measure',
-    ('evidence (shared)', 'limitations'): 'Limitations of the data',
+    ('evidence (shared)', 'limitations'): 'Limitations of the Evidence',
+    'key_actors': 'Key Actors',
+    'target_audience': 'Target Audience',
+    'output_kinds': 'Output Kinds',
+    'impact_area': 'Impact Area',
+    'data_source': 'Data Source',
+    'collection_method': 'Collection Method',
 }
 def field_label(block, field):
     return LABEL_OVERRIDES.get((block, field)) or LABEL_OVERRIDES.get(field) or field.replace('_', ' ').capitalize()

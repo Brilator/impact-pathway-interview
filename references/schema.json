@@ -45,7 +45,7 @@
     "values": "free text, 1 to 3 sentences"
    },
    "target_audience": {
-    "label": "Target audience",
+    "label": "Target Audience",
     "required": "required",
     "description": "Who uses the service or takes part in the activity.",
     "values": "free text"
@@ -95,7 +95,7 @@
     "values": "ex_ante, ongoing, ex_post"
    },
    "key_actors": {
-    "label": "Key actors",
+    "label": "Key Actors",
     "required": "optional",
     "description": "Who provides the service or carries out the activity, e.g. teams or roles.",
     "values": "list of free text"
@@ -173,7 +173,7 @@
     "values": "free text"
    },
    "output_kinds": {
-    "label": "Output kinds",
+    "label": "Output Kinds",
     "required": "required",
     "description": "List of one or more kinds of output: does the output change people, create digital artifacts or build relationships? Several kinds can apply to one output.",
     "values": "list of at least one: people, artifacts, relationships"
@@ -217,7 +217,7 @@
     "values": "list of: knowledge, behavior, practice, policy, collaboration"
    },
    "impact_area": {
-    "label": "Impact area",
+    "label": "Impact Area",
     "required": "optional",
     "description": "Which of the nine ELIXIR impact areas (https://doi.org/10.7490/f1000research.1119614.1) the outcome belongs to. Low priority.",
     "values": "list of: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity"
@@ -255,7 +255,7 @@
     "values": "free text"
    },
    "impact_area": {
-    "label": "Impact area",
+    "label": "Impact Area",
     "required": "optional",
     "description": "Which of the nine ELIXIR impact areas (https://doi.org/10.7490/f1000research.1119614.1) the impact belongs to. Low priority.",
     "values": "list of: research_efficiency, bioinformatics_resource_uptake, scientific_legacy, infrastructure_sustainability, relationship_capital, policy_influence, human_capital, public_awareness, equal_opportunity"
@@ -349,13 +349,13 @@
     "values": "link"
    },
    "data_source": {
-    "label": "Data source",
+    "label": "Data Source",
     "required": "optional",
     "description": "Source from which the evidence data comes.",
     "values": "free text"
    },
    "collection_method": {
-    "label": "Collection method",
+    "label": "Collection Method",
     "required": "optional",
     "description": "How the data is collected.",
     "values": "list of: existing_data, text_mining, survey, interview, case_study, logs, other"
@@ -367,7 +367,7 @@
     "values": "list of: exists, to_collect"
    },
    "limitations": {
-    "label": "Limitations of the data",
+    "label": "Limitations of the Evidence",
     "required": "optional",
     "description": "Limitations or possible biases in the evidence data, such as self-reporting or a low response rate.",
     "values": "free text"
