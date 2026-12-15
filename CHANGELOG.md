@@ -5,6 +5,7 @@ Lift older files with `python3 scripts/migrate.py file.yaml`.
 
 ## Skill (not a schema change)
 
+- The generator of the schema references is now part of the repository: `scripts/schema_source.py` is the single source of fields, descriptions, labels, types and value descriptions; `scripts/build_refs.py` regenerates `schema.json`, `schema.md`, the README field table and the Excel template from it.
 - `schema.json`: every field has a display `label` (e.g. "Change in", "ID", "Data for indicators") so that user interfaces such as the Impact Pathway Editor can take their field names from the schema. Fields, values and rules are unchanged.
 - Field and type descriptions revised (clearer wording, examples for ids, ELIXIR impact-area link, licence with URL); fields, values and rules are unchanged. Same text in `schema.md`, `schema.json`, the README table and the template.
 - FAIRagro training material example: 13 stray `indicator` fields (old combined indicator names from the template column "indicator") removed. `validate.py` now warns about unknown fields at every level, and `convert_template.py` reads a Chain column "indicator" as `indicators`.

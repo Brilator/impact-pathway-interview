@@ -60,12 +60,17 @@ Required fields are in **bold**; in Evidence and Indicator they are required onc
 | `scripts/yaml_to_template.py` | Pathway YAML → filled Excel template |
 | `scripts/build_example_xlsx.py` | Rebuilds the Excel view of every example from its YAML |
 | `scripts/migrate.py` | Lifts an older pathway YAML to the current schema version |
+| `scripts/schema_source.py` | Single source of the schema: fields, descriptions, display labels, types and value descriptions |
+| `scripts/build_refs.py` | Regenerates `references/schema.json`, `references/schema.md`, the field table below and the Excel template from `schema_source.py` |
+| `scripts/build_template.py` | Builds the Excel template (called by `build_refs.py`) |
 | `CHANGELOG.md` | Schema versions and breaking changes |
 | `assets/impact_pathway_template.xlsx` | Empty template to hand out |
 
 ## Schema fields (version 0.11)
 
 The same table as on the project page. 58 fields. Fields in **bold** are required: 20 always, and 4 in the shared objects (indicator, evidence) once such an object is listed. All other fields are optional. Value lists with a description per value are in `references/schema.md`; the machine-readable form is `references/schema.json`.
+
+This table, `schema.md`, `schema.json` (including the display `label` of every field, used by the Impact Pathway Editor) and the Excel template are generated. To change a field, its description or its label, edit `scripts/schema_source.py` and run `python3 scripts/build_refs.py`.
 
 | Block | Field | Description | Allowed values |
 |---|---|---|---|
