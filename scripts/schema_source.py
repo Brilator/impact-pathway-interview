@@ -328,10 +328,10 @@ def yaml_text():
 # Default: field name with spaces and a capital first letter; overrides by (block, field) or by field.
 LABEL_OVERRIDES = {
     'id': 'ID',
-    'schema_version': 'Schema version',
-    'indicator_ref': 'Data for indicators',
-    'catalog_ref': 'Catalogue reference',
-    ('indicator (shared)', 'limitations'): 'Limitations of the measure',
+    'schema_version': 'Schema Version',
+    'indicator_ref': 'Data for Indicators',
+    'catalog_ref': 'Catalogue Reference',
+    ('indicator (shared)', 'limitations'): 'Limitations of the Indicator',
     ('evidence (shared)', 'limitations'): 'Limitations of the Evidence',
     'key_actors': 'Key Actors',
     'target_audience': 'Target Audience',

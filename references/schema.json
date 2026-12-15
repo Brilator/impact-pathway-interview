@@ -13,7 +13,7 @@
  "fields": {
   "file (top level)": {
    "schema_version": {
-    "label": "Schema version",
+    "label": "Schema Version",
     "required": "required",
     "description": "Version of the schema rules the file follows. Set automatically by the template conversion and by migrate.py; files without it are treated as 0.9.",
     "values": "fixed value, currently \"0.11\""
@@ -311,13 +311,13 @@
     "values": "free text"
    },
    "limitations": {
-    "label": "Limitations of the measure",
+    "label": "Limitations of the Indicator",
     "required": "optional",
     "description": "Limitations of the indicator itself, such as what it does not capture or how difficult it is to attribute a change to the service or activity.",
     "values": "free text"
    },
    "catalog_ref": {
-    "label": "Catalogue reference",
+    "label": "Catalogue Reference",
     "required": "optional",
     "description": "Reference to an existing indicator catalogue.",
     "values": "free text or link"
@@ -325,7 +325,7 @@
   },
   "evidence (shared)": {
    "indicator_ref": {
-    "label": "Data for indicators",
+    "label": "Data for Indicators",
     "required": "optional",
     "description": "The indicator or indicators this evidence supplies data for, based on their ID. Only indicators of the same entry. Evidence without indicator_ref is independent and not linked to a specific indicator (e.g. on an entry without indicators).",
     "values": "list of indicator IDs"
