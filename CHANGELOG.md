@@ -5,6 +5,7 @@ Lift older files with `python3 scripts/migrate.py file.yaml`.
 
 ## Skill (not a schema change)
 
+- New example `software-galaxy-eu` (Galaxy Europe, software_service / workflow_platform), the first software service example; YAML and xlsx, entry in `references/index.md`.
 - The generator of the schema references is now part of the repository: `scripts/schema_source.py` is the single source of fields, descriptions, labels, types and value descriptions; `scripts/build_refs.py` regenerates `schema.json`, `schema.md`, the README field table and the Excel template from it.
 - `schema.json`: every field has a display `label` (e.g. "Change in", "ID", "Data for indicators") so that user interfaces such as the Impact Pathway Editor can take their field names from the schema. Fields, values and rules are unchanged.
 - Field and type descriptions revised (clearer wording, examples for ids, ELIXIR impact-area link, licence with URL); fields, values and rules are unchanged. Same text in `schema.md`, `schema.json`, the README table and the template.

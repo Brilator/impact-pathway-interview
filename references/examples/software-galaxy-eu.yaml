@@ -1,0 +1,500 @@
+schema_version: '0.11'
+service_activity_metadata:
+  title: Galaxy Europe (usegalaxy.eu)
+  category: software_service
+  type: workflow_platform
+  description: Free, open-source web platform for data analysis, workflow authoring, training and publishing
+    tools. The European Galaxy server is run by the Freiburg Galaxy team with federated partner sites
+    and lets users without coding skills run reproducible analyses on shared compute resources.
+  target_audience: Researchers (including those without programming skills), educators and students, mainly
+    in the life sciences
+  id: software-galaxy-eu
+  language: en
+  license: CC-BY-4.0
+assessment_context:
+  infrastructure: de.NBI, ELIXIR (Recommended Interoperability Resource), EOSC / EuroScienceGateway
+  domain: life sciences (genomics, proteomics, biomedicine, ecology) and beyond
+  purpose:
+  - obtain_funding
+  - legitimize_value
+  timing: ex_post
+  key_actors:
+  - Freiburg Galaxy team
+  - member sites (e.g. Erasmus MC, VIB, Institut Pasteur, GenOuest, CNR)
+  - Galaxy developer community and Intergalactic Utilities Commission
+  - Galaxy Training Network
+  stakeholders:
+  - funders
+  - national_authorities
+  - scientific_community
+  - hosts
+pathway:
+  inputs:
+  - id: in-1
+    description: 'Public funding: BMBF (de.NBI), Ministry of Science Baden-Württemberg, Horizon Europe
+      (EuroScienceGateway)'
+    kind: funding
+    contributes_to:
+    - act-1
+  - id: in-2
+    description: Galaxy developer community (~250 contributors per year)
+    kind: expertise
+    contributes_to:
+    - act-2
+  - id: in-3
+    description: Galaxy Training Network (community of trainers)
+    kind: expertise
+    contributes_to:
+    - act-3
+  - id: in-4
+    description: 'Partnerships: BY-COVID, COVID-19 Genomics UK Consortium data, ELIXIR'
+    kind: partnership
+    contributes_to:
+    - act-4
+    - act-5
+  activities:
+  - id: act-1
+    description: Operate the European Galaxy server on federated compute resources (Pulsar, EuroScienceGateway
+      network in 13 countries)
+    indicators:
+    - id: act-1_ind-1
+      name: Job error rate
+      type: quantitative
+      unit: percent
+    evidence:
+    - indicator_ref:
+      - act-1_ind-1
+      description: 'Value: ~7% in recent years; 4-20% in 2013-2014. Source: Jain S., Galaxy Sustainability
+        Report, Zenodo 2025, version 1, p. 15.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy EU database (SQL queries)
+      collection_method: logs
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-1
+  - id: act-2
+    description: Develop and maintain the software and tools in the open (GitHub, Intergalactic Utilities
+      Commission)
+    indicators:
+    - id: act-2_ind-1
+      name: Contributors per year
+      type: quantitative
+      unit: persons per year
+    - id: act-2_ind-2
+      name: Share of pull requests closed
+      type: quantitative
+      unit: percent
+    evidence:
+    - indicator_ref:
+      - act-2_ind-1
+      description: 'Value: ~250, about half of them new each year. Source: Jain S., Galaxy Sustainability
+        Report, Zenodo 2025, version 1, p. 21.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: GitHub (Cauldron.io)
+      collection_method: existing_data
+      availability: exists
+      effort: low
+      limitations: Three key repositories of 225+
+    - indicator_ref:
+      - act-2_ind-2
+      description: 'Value: >95%. Source: Jain S., Galaxy Sustainability Report, Zenodo 2025, version 1,
+        p. 25.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: GitHub (Cauldron.io)
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-2
+  - id: act-3
+    description: Write open training materials and support workshops (Training Infrastructure as a Service,
+      TIaaS)
+    indicators:
+    - id: act-3_ind-1
+      name: Tutorials published
+      type: quantitative
+      unit: tutorials
+    - id: act-3_ind-2
+      name: TIaaS sessions
+      type: quantitative
+      unit: sessions
+    evidence:
+    - indicator_ref:
+      - act-3_ind-1
+      description: Tutorials listed on the Galaxy Training Network website
+      type: statistics
+      data_source: Galaxy Training Network website
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - indicator_ref:
+      - act-3_ind-2
+      description: TIaaS session statistics
+      type: statistics
+      data_source: TIaaS statistics
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-3
+    - out-4
+  - id: act-4
+    description: 'Pandemic response: SARS-CoV-2 workflows, automatic variant pipeline for COG-UK data,
+      repurposed workflows for mpox'
+    indicators:
+    - id: act-4_ind-1
+      name: SARS-CoV-2 analysis jobs per month
+      type: quantitative
+      unit: jobs per month
+    evidence:
+    - indicator_ref:
+      - act-4_ind-1
+      description: Galaxy EU job statistics for SARS-CoV-2 workflows
+      type: statistics
+      data_source: Galaxy EU database (SQL queries)
+      collection_method: logs
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-5
+  - id: act-5
+    description: 'Citizen science: hoverfly annotation game in the Galaxy interface (SPIPOLL, MMOS)'
+    evidence:
+    - description: Galaxy news post of 7 January 2020 announcing the hoverfly annotation game
+      type: document
+      data_source: Galaxy news
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - out-6
+  outputs:
+  - id: out-1
+    description: Analysis jobs run for researchers
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: out-1_ind-1
+      name: Jobs per month
+      type: quantitative
+      unit: jobs per month
+    - id: out-1_ind-2
+      name: CPU hours
+      type: quantitative
+      unit: CPU hours
+    evidence:
+    - indicator_ref:
+      - out-1_ind-1
+      description: 'Value: 0.7-1.2 million in 2024; peak 3.45 million in May 2021. Source: Jain S., Galaxy
+        Sustainability Report, Zenodo 2025, version 1, p. 10.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy EU database (SQL queries)
+      collection_method: logs
+      availability: exists
+      effort: low
+      limitations: Top 5% of users ran 89% of jobs (COVID era)
+    - indicator_ref:
+      - out-1_ind-2
+      description: 'Value: 56 million in 2014-2024; 1,392,537 in Oct 2024. Source: Jain S., Galaxy Sustainability
+        Report, Zenodo 2025, version 1, p. 11.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy EU database (SQL queries)
+      collection_method: logs
+      availability: exists
+      effort: low
+    contributes_to:
+    - oc-1
+    - oc-2
+  - id: out-2
+    description: Galaxy software releases and tools in the ToolShed
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: out-2_ind-1
+      name: Commits
+      type: quantitative
+      unit: commits
+    - id: out-2_ind-2
+      name: Pull requests merged
+      type: quantitative
+      unit: pull requests
+    evidence:
+    - indicator_ref:
+      - out-2_ind-1
+      - out-2_ind-2
+      description: GitHub statistics of the Galaxy repositories
+      type: statistics
+      data_source: GitHub
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - oc-3
+  - id: out-3
+    description: People trained in Galaxy workshops and courses
+    output_kinds:
+    - people
+    indicators:
+    - id: out-3_ind-1
+      name: Students taught with TIaaS
+      type: quantitative
+      unit: persons
+    evidence:
+    - indicator_ref:
+      - out-3_ind-1
+      description: TIaaS statistics of students taught on usegalaxy.eu
+      type: statistics
+      data_source: TIaaS statistics
+      collection_method: existing_data
+      availability: to_collect
+      effort: low
+    contributes_to:
+    - oc-4
+  - id: out-4
+    description: Open training materials in the Galaxy Training Network
+    output_kinds:
+    - artifacts
+    indicators:
+    - id: out-4_ind-1
+      name: Interactive tutorials in the Galaxy Training Network
+      type: quantitative
+      unit: tutorials
+    evidence:
+    - indicator_ref:
+      - out-4_ind-1
+      description: 'Value: 400, June 2024. Source: Jain S., Galaxy Sustainability Report, Zenodo 2025,
+        version 1, p. 33.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: GTN website
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - oc-4
+  - id: out-5
+    description: Public workflows and interactive variant visualisations
+    output_kinds:
+    - artifacts
+    evidence:
+    - description: Galaxy workflows for SARS-CoV-2 and mpox registered in WorkflowHub
+      type: list_of_examples
+      data_source: WorkflowHub
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - description: Galaxy COVID-19 project page with the variant visualisations
+      type: document
+      data_source: Galaxy COVID-19 project page
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - oc-5
+  - id: out-6
+    description: Image annotations from volunteers
+    output_kinds:
+    - artifacts
+    contributes_to:
+    - oc-6
+  outcomes:
+  - id: oc-1
+    description: Researchers, also without coding skills, run reproducible analyses themselves
+    change_in: practice
+    impact_area: bioinformatics_resource_uptake
+    indicators:
+    - id: oc-1_ind-1
+      name: Monthly active users
+      type: quantitative
+      unit: users per month
+    evidence:
+    - indicator_ref:
+      - oc-1_ind-1
+      description: 'Value: record 6,364 in Oct 2024; 100,000+ users in total by 2024. Source: Jain S.,
+        Galaxy Sustainability Report, Zenodo 2025, version 1, p. 11, 44.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy EU database (SQL queries)
+      collection_method: logs
+      availability: exists
+      effort: low
+    - description: Galaxy Sustainability Report 2025 (usage statistics 2013-2024)
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy Sustainability Report 2025
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - im-1
+  - id: oc-2
+    description: Researchers return to the platform and use it regularly for their analyses
+    change_in: practice
+    impact_area: bioinformatics_resource_uptake
+    indicators:
+    - id: oc-2_ind-1
+      name: Users active on more than one day per month
+      type: quantitative
+      unit: percent
+    evidence:
+    - indicator_ref:
+      - oc-2_ind-1
+      description: 'Value: ~60% of all users; 35-40% of new users. Source: Jain S., Galaxy Sustainability
+        Report, Zenodo 2025, version 1, p. 14.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy EU database (SQL queries)
+      collection_method: logs
+      availability: exists
+      effort: low
+      limitations: 56.3% of users were active in one month only
+    contributes_to:
+    - im-1
+  - id: oc-3
+    description: Institutions adopt Galaxy and run their own servers
+    change_in: practice
+    impact_area: bioinformatics_resource_uptake
+    indicators:
+    - id: oc-3_ind-1
+      name: Public Galaxy servers
+      type: quantitative
+      unit: servers
+    evidence:
+    - indicator_ref:
+      - oc-3_ind-1
+      description: 'Value: 150+ worldwide; 6 new national servers through EuroScienceGateway. Source:
+        Jain S., Galaxy Sustainability Report, Zenodo 2025, version 1, p. 33, 40.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: galaxyproject.org/use
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    contributes_to:
+    - im-2
+  - id: oc-4
+    description: Learners gain data analysis skills; some become contributors
+    change_in: knowledge
+    impact_area: human_capital
+    contributes_to:
+    - im-3
+  - id: oc-5
+    description: Researchers and public health officials track variants openly and in near real time
+    change_in: practice
+    impact_area: research_efficiency
+    evidence:
+    - description: 'Rahman et al. 2024, Microbial Genomics: mobilisation and analysis of public SARS-CoV-2
+        data for pandemic response'
+      type: case_study
+      link: https://doi.org/10.1099/mgen.0.001188
+      data_source: Scientific publication
+      collection_method: case_study
+      availability: exists
+      effort: low
+    contributes_to:
+    - im-4
+  - id: oc-6
+    description: Users and volunteers take part in ecological research
+    change_in: collaboration
+    impact_area: public_awareness
+    contributes_to:
+    - im-4
+  impacts:
+  - id: im-1
+    description: Data-intensive research is faster, more reproducible and open to researchers without
+      large budgets or special skills
+    impact_area: research_efficiency
+    timeframe: long
+    indicators:
+    - id: im-1_ind-1
+      name: Publications citing Galaxy
+      type: quantitative
+      unit: publications
+    - id: im-1_ind-2
+      name: Patents citing Galaxy EU
+      type: quantitative
+      unit: patents
+    evidence:
+    - indicator_ref:
+      - im-1_ind-1
+      description: 'Value: 13,000+ curated as of Feb 2025; 20,000+ in Google Scholar. Source: Jain S.,
+        Galaxy Sustainability Report, Zenodo 2025, version 1, p. 38.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Zotero Galaxy group; Google Scholar
+      collection_method: existing_data
+      availability: exists
+      effort: low
+      limitations: Citation does not prove effect size
+    - indicator_ref:
+      - im-1_ind-2
+      description: 'Value: 9; about 100 for the wider Galaxy ecosystem. Source: Jain S., Galaxy Sustainability
+        Report, Zenodo 2025, version 1, p. 38.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy EU citation list; Google Patents
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - description: Zotero library of publications citing Galaxy
+      type: list_of_examples
+      data_source: Zotero Galaxy group
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - description: 'Larivière et al. 2024, Nature Biotechnology: scalable, reproducible reference genome
+        assembly with Galaxy'
+      type: case_study
+      link: https://doi.org/10.1038/s41587-023-02100-3
+      data_source: Scientific publication
+      collection_method: case_study
+      availability: exists
+      effort: low
+  - id: im-2
+    description: Galaxy is sustained as core research infrastructure with diverse funding and no single
+      point of failure
+    impact_area: infrastructure_sustainability
+    timeframe: long
+    indicators:
+    - id: im-2_ind-1
+      name: Number of funding sources
+      type: quantitative
+      unit: funding sources
+    - id: im-2_ind-2
+      name: Contributor absence factor (bus factor)
+      type: quantitative
+      unit: persons
+    evidence:
+    - indicator_ref:
+      - im-2_ind-2
+      description: 'Value: 5 core, 3 training, 5 tools in 2024. Source: Jain S., Galaxy Sustainability
+        Report, Zenodo 2025, version 1, p. 24.'
+      type: statistics
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: GitHub Insights
+      collection_method: existing_data
+      availability: exists
+      effort: low
+    - indicator_ref:
+      - im-2_ind-1
+      description: Funding acknowledgements in the Galaxy Sustainability Report 2025
+      type: document
+      link: https://doi.org/10.5281/zenodo.16030329
+      data_source: Galaxy Sustainability Report 2025
+      collection_method: existing_data
+      availability: exists
+      effort: low
+  - id: im-3
+    description: Larger skilled community in data-intensive biology (capacity building)
+    impact_area: human_capital
+    timeframe: long
+  - id: im-4
+    description: Faster, more transparent public health response to outbreaks
+    impact_area: policy_influence
+    timeframe: mid
