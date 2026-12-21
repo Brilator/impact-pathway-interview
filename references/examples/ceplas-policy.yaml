@@ -352,6 +352,47 @@ pathway:
     description: CEPLAS research data remain findable, accessible and reusable in the long term
     impact_area: scientific_legacy
     timeframe: long
+    indicators:
+    - id: ind-19
+      name: Share of CEPLAS ARC DOIs that resolve successfully at the annual assessment
+      type: quantitative
+      unit: percent
+      limitations: Successful DOI resolution shows persistence, not continued data quality or usability
+    - id: ind-20
+      name: Number of downloads of CEPLAS ARCs from ARChive during the calendar year
+      type: quantitative
+      unit: downloads
+      limitations: Download counts may include repeated or automated downloads and do not by themselves demonstrate reuse
+    - id: ind-21
+      name: Number of external reuse events identified through downstream publications or ARC references during the calendar year
+      type: quantitative
+      unit: reuse_events
+      limitations: Tooling may not discover every reuse; citation and reference metadata may lag behind actual use
+    evidence:
+    - indicator_ref:
+      - ind-19
+      description: Dated ARChive/Invenio API export showing CEPLAS ARC DOI resolution status
+      type: statistics
+      data_source: ARChive/Invenio API
+      collection_method: logs
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-20
+      description: Dated annual ARChive download statistics export
+      type: statistics
+      data_source: ARChive download statistics
+      collection_method: logs
+      availability: to_collect
+      effort: low
+    - indicator_ref:
+      - ind-21
+      description: Dated Crossref/DataCite relations export and ARC reference search
+      type: statistics
+      data_source: Crossref; DataCite
+      collection_method: text_mining
+      availability: to_collect
+      effort: medium
   - id: im-2
     description: Research collaboration within the cluster, across institute borders
     impact_area: relationship_capital
